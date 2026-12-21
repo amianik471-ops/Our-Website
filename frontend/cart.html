@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="main-header"></div>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-6">Your Shopping Cart</h1>
+        <div id="shipping-bar" class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 mb-6"></div>
+        <div id="cart-layout" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div id="cart-items-list" class="lg:col-span-2 space-y-4"></div>
+            <div id="cart-summary" class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit"></div>
+        </div>
+    </main>
+
+    <div id="main-footer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let settings = getSettings();
+
+        function renderCartPage() {
+            settings = getSettings();
+            const cart = getCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const threshold = Number(settings.freeShippingThreshold) || 5000;
+            const remaining = Math.max(0, threshold - subtotal);
+            const progress = Math.min(100, (subtotal / threshold) * 100);
+
+            document.getElementById('shipping-bar').innerHTML = `
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-2">
+                    <span>${remaining === 0 ? '🎉 You unlocked FREE Nationwide Shipping!' : `Add ৳${remaining.toLocaleString()} more for FREE Shipping!`}</span>
+                    <span>${Math.round(progress)}%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-indigo-600 transition-all" style="width: ${progress}%"></div>
+                </div>
+            `;
+
+            const listEl = document.getElementById('cart-items-list');
+            const summaryEl = document.getElementById('cart-summary');
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 p-12 rounded-2xl border border-slate-200 dark:border-slate-800 text-center"><p class="text-lg font-bold mb-2">Your cart is empty</p><a href="index.html" class="inline-block mt-3 px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Browse Store</a></div>`;
+                summaryEl.innerHTML = '';
+                return;
+            }
+
+            listEl.innerHTML = cart.map((item, idx) => `
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                    <img src="${item.image}" class="w-20 h-20 rounded-xl object-cover bg-slate-100 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs text-indigo-600 font-bold">${item.brand}</p>
+                        <h4 class="font-bold text-sm sm:text-base truncate">${item.name}</h4>
+                        <p class="text-xs text-slate-500">Variant: ${item.variant}</p>
+                        <p class="font-extrabold text-sm mt-1">৳${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateCartQty(${idx}, -1); renderCartPage();" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">-</button>
+                        <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty(${idx}, 1); renderCartPage();" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold">+</button>
+                        <button onclick="removeFromCart(${idx}); renderCartPage();" class="ml-2 text-red-500 font-bold">✕</button>
+                    </div>
+                </div>
+            `).join('');
+
+            summaryEl.innerHTML = `
+                <h3 class="font-bold text-lg mb-4">Order Summary</h3>
+                <div class="flex justify-between text-base font-extrabold mb-6">
+                    <span>Subtotal</span>
+                    <span class="text-indigo-600">৳${subtotal.toLocaleString()}</span>
+                </div>
+                <a href="checkout.html" class="block w-full text-center py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Proceed to Checkout →</a>
+            `;
+        }
+
+        renderSharedUI();
+        renderCartPage();
+        syncFromBackend().then(() => {
+            renderSharedUI();
+            renderCartPage();
+        });
+    </script>
+</body>
+</html>

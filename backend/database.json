@@ -1,0 +1,240 @@
+{
+  "settings": {
+    "storeName": "2 Brother's",
+    "storeTagline": "Accessories",
+    "announcement": "Fast Delivery Across Bangladesh • bKash, Nagad & Cash on Delivery Available",
+    "heroTitle": "Need ? Just Buy.",
+    "heroSubtitle": "We are here to provide you with the best possible product. So, instead of going elsewhere, come to us.",
+    "heroImage": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=1200&q=80",
+    "bkashNumber": "01812-556864",
+    "nagadNumber": "01812-556864",
+    "whatsappNumber": "8801700000000",
+    "address": "Ashkona, Dakshinkhan, Dhaka, Bangladesh",
+    "dhakaShipping": 60,
+    "outsideShipping": 120,
+    "freeShippingThreshold": 5000
+  },
+  "categories": [
+    {
+      "name": "Chain",
+      "slug": "chain"
+    },
+    {
+      "name": "Bracelet",
+      "slug": "hand-bracelet"
+    },
+    {
+      "name": "Ring",
+      "slug": "finger-ring"
+    }
+  ],
+  "products": [
+    {
+      "id": "ayatul-kursi-4-sided-bar-pendant-necklace-1797771048983",
+      "name": "Ayatul Kursi 4-Sided Bar Pendant Necklace",
+      "brand": "2 Brother's Accesories",
+      "category": "chain",
+      "price": 299,
+      "oldPrice": 350,
+      "badge": "Discount",
+      "stock": 15,
+      "image": "assets/uploads/1797771048966-h92l1-2308626-ayatul-kursi-color-gra.webp",
+      "images": [
+        "assets/uploads/1797771048966-h92l1-2308626-ayatul-kursi-color-gra.webp",
+        "assets/uploads/1797771048972-vyw4f-2308628-ayatul-kursi-color-gra.webp",
+        "assets/uploads/1797771048980-wp6pt-2308627-ayatul-kursi-color-gra.webp"
+      ],
+      "variants": [
+        "Silver",
+        "Gold",
+        "Matte Black"
+      ],
+      "specs": {
+        "Product Name": "Ayatul Kursi 4-Sided Bar Pendant Necklace",
+        "Colors Available": "Silver, Gold, Matte Black",
+        "Material": "Stainless Steel",
+        "Design": "4-Sided Engraved Arabic Calligraphy (Ayatul Kursi)",
+        "Chain Type": "Box / Link Chain",
+        "Style": "Minimalist Vertical Bar Pendant",
+        "Gender": "Unisex (Men & Women)",
+        "Features": "Durable, Rust-Resistant, Lightweight",
+        "Usage": "Daily Wear, Special Occasions, Gifting"
+      },
+      "description": "Ayatul Kursi 4-Sided Bar Pendant Necklace হলো একটি মডার্ন ও মিনিমালিস্ট ভার্টিক্যাল বার লকেট নেকলেস, যার চারপাশে আরবি ক্যালিগ্রাফিতে আয়াতুল কুরসি খোদাই করা রয়েছে[cite: 10, 11, 12]। Silver, Gold এবং Matte Black—এই তিনটি কালার ভ্যারিয়েন্টে পাওয়া যায়, তাই নিজের স্টাইল বা আউটফিট অনুযায়ী সহজেই বেছে নিতে পারবেন[cite: 10, 11, 12]। স্টেইনলেস স্টিলের তৈরি হওয়ায় এটি টেকসই, জং-প্রতিরোধী এবং সারাদিন পরার জন্য আরামদায়ক। ক্যাজুয়াল, ফরমাল কিংবা প্রিয় কাউকে গিফট করার জন্য এটি দারুণ একটি চয়েস।\n\nমূল বৈশিষ্ট্য:\n• ৪-সাইডেড আরবি ক্যালিগ্রাফি (আয়াতুল কুরসি) এনগ্রেভড বার পেন্ডেন্ট[cite: 10, 11, 12]\n• ৩টি কালার অপশন: Silver, Gold ও Matte Black[cite: 10, 11, 12]\n• টেকসই, জং-প্রতিরোধী ও হালকা ওজন\n• ইউনিসেক্স ডিজাইন ও গিফটিংয়ের জন্য উপযোগী\n\nসারা দেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা রয়েছে।"
+    },
+    {
+      "id": "italian-stripe-engraved-stainless-steel-bangle-bracelet-silver--1797769280151",
+      "name": "Italian Stripe Engraved Stainless Steel Bangle Bracelet (Silver)",
+      "brand": "Gucci",
+      "category": "hand-bracelet",
+      "price": 450,
+      "oldPrice": 625,
+      "badge": "Discount",
+      "stock": 15,
+      "image": "assets/uploads/1797769280130-n9v2b-temple-6166838.jpg",
+      "images": [
+        "assets/uploads/1797769280130-n9v2b-temple-6166838.jpg",
+        "assets/uploads/1797769280136-wgzws-temple-2205207.jpg",
+        "assets/uploads/1797769280142-jxc27-temple-5559613.jpg",
+        "assets/uploads/1797769280148-5if9q-temple-3812349.jpg"
+      ],
+      "variants": [
+        "Silver (Single)",
+        "Silver (Couple Set)",
+        "Silver (Gift Box)"
+      ],
+      "specs": {
+        "Product Name": "Italian Stripe Engraved Stainless Steel Bangle Bracelet",
+        "Color": "Silver with Red & Green Stripe",
+        "Material": "Stainless Steel",
+        "Design": "Dotted Diamond (Diamante) Engraved Pattern",
+        "Clasp Type": "Hinged Snap Lock (Side Opening)",
+        "Gender": "Unisex (Men & Women)",
+        "Finish": "Mirror Polished Silver",
+        "Features": "Durable, Rust-Resistant, Sleek Minimalist Look",
+        "Usage": "Daily Wear, Party, Casual & Formal Outfits, Gifting"
+      },
+      "description": "Stylish o minimalist look er jonno Italian Stripe Engraved Stainless Steel Bangle Bracelet ti ekta darun choice. Polished silver body-r upor dotted diamond (diamante) engraving ebong majhkhane classic red & green stripe eta ke diyechhe ekta premium designer vibe. Side-hinged lock system thakar karone eta khub sohojei pora ebong khola jay. Stainless steel er toiri howay eta teksoi, jong-protirodhi ebong daily wear ba party—je kono outfit er sathei darun maniye jay.\n\nMul Boishishto:\n• Mirror polished silver finish ebong dotted diamond pattern engraving\n• Classic red & green stripe accent\n• Side-hinged snap lock (sohoje pora o kholar subidha)\n• Unisex design — chhele o meye ubhoyei porte parben\n• Daily use, special occasion ba gift dewar jonno upojogi\n\nSara deshe home delivery ebong cash on delivery subidha royechhe."
+    },
+    {
+      "id": "ayatul-kursi-cuff-bracelet-golden--1797768704735",
+      "name": "Ayatul Kursi Cuff Bracelet (Golden)",
+      "brand": "2 Brother's Accesories",
+      "category": "hand-bracelet",
+      "price": 450,
+      "oldPrice": 625,
+      "badge": "Discount",
+      "stock": 15,
+      "image": "assets/uploads/1797768704715-n1s8y-ayatulkursicuff-silverversionn.jpg",
+      "images": [
+        "assets/uploads/1797768704715-n1s8y-ayatulkursicuff-silverversionn.jpg",
+        "assets/uploads/1797768704721-pw0p8-images-4.jpg",
+        "assets/uploads/1797768704727-yjgbm-6f3ba2ed-9003-45ff-b3cf-a07535.jpg",
+        "assets/uploads/1797768704732-icozb-nominal-web-62.jpg"
+      ],
+      "variants": [
+        "Golden (Single)",
+        "Golden (Couple Set)",
+        "Golden (Gift Box)"
+      ],
+      "specs": {
+        "Product Name": "Ayatul Kursi Golden Stainless Steel Cuff Bracelet",
+        "Color": "Golden",
+        "Material": "Stainless Steel",
+        "Design": "Arabic Islamic Calligraphy (Ayatul Kursi Engraved)",
+        "Gender": "Unisex (Men & Women)",
+        "Style": "Open Cuff Bracelet (Adjustable)",
+        "Features": "Durable, Rust-Resistant, Lightweight",
+        "Usage": "Daily Wear, Special Occasions, Gifting"
+      },
+      "description": "Ayatul Kursi Golden Stainless Steel Cuff Bracelet হলো একটি আভিজাত্যপূর্ণ ও প্রিমিয়াম গোল্ডেন ফিনিশের ওপেন কাফ ব্রেসলেট, যার গায়ে নিখুঁত আরবি ক্যালিগ্রাফিতে আয়াতুল কুরসি খোদাই করা রয়েছে। উজ্জ্বল গোল্ডেন লুকের কারণে এটি উৎসব, বিশেষ দিন কিংবা ফরমাল পোশাকের সাথে দারুণ মানিয়ে যায়। এটি সম্পূর্ণ ইউনিসেক্স, তাই ছেলে ও মেয়ে উভয়েই পরতে পারবেন। স্টেইনলেস স্টিলের তৈরি হওয়ায় এটি টেকসই, জং-প্রতিরোধী এবং ওজনে হালকা—ফলে সারাদিন আরামে পরে থাকা যায়। খোলা কাফ ডিজাইনের কারণে বেশিরভাগ কব্জির মাপে সহজেই অ্যাডজাস্ট করা যায়। প্রতিদিনের ব্যবহার কিংবা প্রিয় কাউকে উপহার দেওয়ার জন্য এটি চমৎকার একটি পছন্দ।\n\nমূল বৈশিষ্ট্য:\n• প্রিমিয়াম গোল্ডেন ফিনিশ ও নিখুঁত আরবি ক্যালিগ্রাফি খোদাই\n• মজবুত স্টেইনলেস স্টিলের তৈরি ও জং-প্রতিরোধী\n• অ্যাডজাস্টেবল ওপেন কাফ ডিজাইন (প্রায় সব কব্জিতেই ফিট হয়)\n• ওজনে হালকা ও সারাদিন পরার জন্য আরামদায়ক\n\nসারা দেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা রয়েছে।"
+    },
+    {
+      "id": "ayatul-kursi-cuff-bracelet-white--1797768534697",
+      "name": "Ayatul Kursi Cuff Bracelet (White)",
+      "brand": "2 Brother's Accesories",
+      "category": "hand-bracelet",
+      "price": 450,
+      "oldPrice": 625,
+      "badge": "Discount",
+      "stock": 15,
+      "image": "assets/uploads/1797768534672-tej73-images-2.jpg",
+      "images": [
+        "assets/uploads/1797768534672-tej73-images-2.jpg",
+        "assets/uploads/1797768534678-cvfov-images-1.jpg",
+        "assets/uploads/1797768534687-bxmhg-ayatul-kursi-men-s-cuff-bracel.jpg",
+        "assets/uploads/1797768534693-doayw-ayatulkursicuff3-ff2884ea-6c00.jpg"
+      ],
+      "variants": [
+        "Silver / White (Single)",
+        "Silver / White (Couple Set)",
+        "Silver / White (Gift Box)"
+      ],
+      "specs": {
+        "Product Name": "Ayatul Kursi White Stainless Steel Cuff Bracelet",
+        "Color": "Silver / White",
+        "Material": "Stainless Steel",
+        "Design": "Arabic Islamic Calligraphy (Ayatul Kursi Engraved)",
+        "Gender": "Unisex (Men & Women)",
+        "Style": "Open Cuff Bracelet (Adjustable)",
+        "Features": "Durable, Rust-Resistant, Lightweight",
+        "Usage": "Daily Wear, Special Occasions, Gifting"
+      },
+      "description": "Ayatul Kursi White Stainless Steel Cuff Bracelet হলো একটি ক্লাসি ও প্রিমিয়াম সিলভার/হোয়াইট ফিনিশের ওপেন কাফ ব্রেসলেট, যার গায়ে নিখুঁত আরবি ক্যালিগ্রাফিতে আয়াতুল কুরসি খোদাই করা রয়েছে। উজ্জ্বল ও পরিচ্ছন্ন সিলভার লুকের কারণে এটি ক্যাজুয়াল বা ফরমাল—যেকোনো পোশাকের সাথেই খুব সহজেই মানিয়ে যায়। এটি সম্পূর্ণ ইউনিসেক্স, তাই ছেলে ও মেয়ে উভয়েই পরতে পারবেন। স্টেইনলেস স্টিলের তৈরি হওয়ায় এটি টেকসই, জং-প্রতিরোধী এবং ওজনে হালকা—ফলে সারাদিন আরামে পরে থাকা যায়। খোলা কাফ ডিজাইনের কারণে বেশিরভাগ কব্জির মাপে সহজেই অ্যাডজাস্ট করা যায়। প্রতিদিনের ব্যবহার, বিশেষ দিন কিংবা প্রিয় কাউকে উপহার দেওয়ার জন্য এটি দারুণ একটি পছন্দ।\n\nমূল বৈশিষ্ট্য:\n• প্রিমিয়াম সিলভার/হোয়াইট ফিনিশ ও নিখুঁত আরবি ক্যালিগ্রাফি খোদাই\n• মজবুত স্টেইনলেস স্টিলের তৈরি ও জং-প্রতিরোধী\n• অ্যাডজাস্টেবল ওপেন কাফ ডিজাইন (প্রায় সব কব্জিতেই ফিট হয়)\n• ওজনে হালকা ও সারাদিন পরার জন্য আরামদায়ক\n\nসারা দেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা রয়েছে।"
+    },
+    {
+      "id": "ayatul-kursi-cuff-bracelet-black--1797767227060",
+      "name": "Ayatul Kursi Cuff Bracelet (Black)",
+      "brand": "2 Brother's Accesories",
+      "category": "hand-bracelet",
+      "price": 450,
+      "oldPrice": 625,
+      "badge": "Discount",
+      "stock": 15,
+      "image": "assets/uploads/1797767227037-rb7c6-619gx4xl3nl-ac-uy1100.jpg",
+      "images": [
+        "assets/uploads/1797767227037-rb7c6-619gx4xl3nl-ac-uy1100.jpg",
+        "assets/uploads/1797767227038-ukyar-c7e97b1589615b956aaf958aa4349d.jpg",
+        "assets/uploads/1797767823950-y33wf-53fe5f06-d064-43ce-8f9d-816628.jpg",
+        "assets/uploads/1797767823956-p0gu5-1.jpg"
+      ],
+      "variants": [
+        "Matte Black (Adjustable)",
+        "Single Piece",
+        "Couple Set"
+      ],
+      "specs": {
+        "Product Name": "Ayatul Kursi Stainless Steel Cuff Bracelet",
+        "Material": "Stainless Steel",
+        "Design": "Arabic Islamic Calligraphy (Ayatul Kursi Engraved)",
+        "Gender": "Unisex (Men & Women)",
+        "Style": "Open Cuff Bracelet (Adjustable)",
+        "Features": "Durable, Rust-Resistant, Lightweight",
+        "Usage": "Daily Wear, Special Occasions, Gifting"
+      },
+      "description": "Ayatul Kursi Stainless Steel Cuff Bracelet হলো একটি প্রিমিয়াম ওপেন কাফ ডিজাইনের ব্রেসলেট, যার গায়ে নিখুঁত আরবি ক্যালিগ্রাফিতে আয়াতুল কুরসি খোদাই করা রয়েছে। এটি সম্পূর্ণ ইউনিসেক্স, তাই ছেলে ও মেয়ে উভয়েই খুব সহজেই পরতে পারবেন। স্টেইনলেস স্টিলের তৈরি হওয়ায় এটি টেকসই, জং-প্রতিরোধী এবং ওজনে হালকা—ফলে সারাদিন আরামে পরে থাকা যায়। খোলা কাফ ডিজাইনের কারণে এটি বেশিরভাগ কব্জির মাপে সহজেই অ্যাডজাস্ট করা যায়। প্রতিদিনের ব্যবহার, যেকোনো বিশেষ দিন কিংবা প্রিয় কাউকে উপহার দেওয়ার জন্য এটি দারুণ মানানসই।\n\nমূল বৈশিষ্ট্য:\n• মজবুত স্টেইনলেস স্টিলের তৈরি ও জং-প্রতিরোধী\n• আরবি ক্যালিগ্রাফিতে আয়াতুল কুরসি খোদাই করা\n• অ্যাডজাস্টেবল ওপেন কাফ ডিজাইন (প্রায় সব কব্জিতেই ফিট হয়)\n• ওজনে হালকা ও সারাদিন পরার জন্য আরামদায়ক\n\nসারা দেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি সুবিধা রয়েছে।"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "ORD-173975",
+      "date": "12/15/2026, 7:34:07 PM",
+      "customer": {
+        "name": "Azharul Islam",
+        "phone": "01975768961",
+        "address": "Ashkona, Dakshinkhan, Dhaka-1230",
+        "zone": "dhaka"
+      },
+      "payment": {
+        "method": "COD",
+        "sender": "COD",
+        "trxId": "COD"
+      },
+      "paymentVerified": "Cash on Delivery",
+      "items": [
+        {
+          "id": "gamesir-nova-2-lite-1797338797792",
+          "name": "Gamesir  nova 2 lite",
+          "brand": "Gamesir",
+          "price": 3100,
+          "image": "https://ggezgadgets.com/wp-content/uploads/2025/10/gsn2lw-scaled-1200x900.webp",
+          "variant": "Standard",
+          "qty": 1
+        }
+      ],
+      "total": 3160,
+      "status": "Pending"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-welcome-1",
+      "senderName": "Demo Visitor",
+      "senderContact": "Web Chat",
+      "message": "Is Cash on Delivery available inside and outside Dhaka?",
+      "time": "10:30 AM",
+      "reply": "Yes! Cash on Delivery, bKash, and Nagad are available nationwide.",
+      "status": "Replied"
+    }
+  ]
+}

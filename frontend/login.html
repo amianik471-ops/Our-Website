@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login & Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <div id="main-header"></div>
+    <main class="max-w-md mx-auto px-4 py-14 flex-1 w-full">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg">
+            <h1 class="text-2xl font-extrabold text-center mb-1">Customer Account</h1>
+            <p class="text-xs text-slate-500 text-center mb-6">Save your number & default delivery address once for faster checkout</p>
+            <form onsubmit="handleAuth(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Full Name *</label>
+                    <input type="text" id="u-name" required placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Phone Number *</label>
+                    <input type="tel" id="u-phone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Default Delivery Zone</label>
+                    <select id="u-zone" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <option value="dhaka">Inside Dhaka</option>
+                        <option value="outside">Outside Dhaka</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Default Delivery Address</label>
+                    <input type="text" id="u-address" placeholder="House, Road, Area, District" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Save & Continue</button>
+            </form>
+        </div>
+    </main>
+    <div id="main-footer"></div>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        renderSharedUI();
+        const existing = getCurrentUser();
+        if (existing) {
+            document.getElementById('u-name').value = existing.name || '';
+            document.getElementById('u-phone').value = existing.phone || '';
+            document.getElementById('u-zone').value = existing.zone || 'dhaka';
+            document.getElementById('u-address').value = existing.address || '';
+        }
+        function handleAuth(e) {
+            e.preventDefault();
+            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify({
+                name: document.getElementById('u-name').value.trim(),
+                phone: document.getElementById('u-phone').value.trim(),
+                zone: document.getElementById('u-zone').value,
+                address: document.getElementById('u-address').value.trim()
+            }));
+            showToast('Customer profile & default address saved!');
+            setTimeout(() => { window.location.href = 'account.html'; }, 400);
+        }
+        syncFromBackend().then(() => renderSharedUI());
+    </script>
+</body>
+</html>

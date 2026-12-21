@@ -1,0 +1,13 @@
+{
+  "name": "2-brothers-accessories-backend",
+  "version": "1.0.0",
+  "description": "Backend server for 2 Brother's Accessories e-commerce storefront and admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="main-header"></div>
+
+    <div id="admin-lock-screen" class="max-w-md mx-auto px-4 py-16 flex-1 w-full">
+        <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg text-center">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center text-xl font-extrabold mx-auto mb-4">🔐</div>
+            <h1 class="text-xl font-extrabold mb-1">Admin Access Protected</h1>
+            <p class="text-xs text-slate-500 mb-5">Enter Admin PIN to access store management (Default PIN: <span class="font-mono font-bold">1234</span>)</p>
+            <form onsubmit="unlockAdminPanel(event)" class="space-y-3">
+                <input type="password" id="admin-pin-input" required placeholder="Enter Admin PIN" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center text-sm font-bold tracking-widest">
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Unlock Admin Panel</button>
+            </form>
+            <p id="admin-pin-err" class="hidden text-xs text-red-600 font-semibold mt-3">Incorrect PIN. Try 1234.</p>
+        </div>
+    </div>
+
+    <main id="admin-main-content" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold">Admin Control Center</h1>
+                <p class="text-xs sm:text-sm text-slate-500">Manage orders, payments, messages, products, categories, discounts & website settings</p>
+            </div>
+            <button type="button" onclick="resetAllDemoData()" class="px-4 py-2 rounded-xl border border-red-300 text-red-600 text-xs font-bold hover:bg-red-50 transition w-fit">
+                Reset Demo Data
+            </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4" id="admin-tabs">
+            <button type="button" id="btn-tab-orders" onclick="switchTab('orders')" data-tab="orders" class="adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white cursor-pointer">📦 Orders & Payment</button>
+            <button type="button" id="btn-tab-messages" onclick="switchTab('messages')" data-tab="messages" class="adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">💬 Messages</button>
+            <button type="button" id="btn-tab-products" onclick="switchTab('products')" data-tab="products" class="adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">⌨️ Products & Price/Discount</button>
+            <button type="button" id="btn-tab-categories" onclick="switchTab('categories')" data-tab="categories" class="adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">🗂️ Categories</button>
+            <button type="button" id="btn-tab-settings" onclick="switchTab('settings')" data-tab="settings" class="adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer">⚙️ Website Name & Settings</button>
+        </div>
+
+        <section id="tab-orders" class="adm-panel space-y-4"></section>
+        <section id="tab-messages" class="adm-panel hidden space-y-4"></section>
+
+        <section id="tab-products" class="adm-panel hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit">
+                <h2 id="prod-form-title" class="font-bold text-lg mb-4">+ Add New Product</h2>
+                <form onsubmit="saveProductForm(event)" class="space-y-3 text-sm">
+                    <input type="hidden" id="edit-prod-id">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Product Name *</label>
+                        <input type="text" id="p-name" required placeholder="e.g. Aula F75 Pro" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Company / Brand *</label>
+                            <input type="text" id="p-brand" required placeholder="e.g. AULA" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Category *</label>
+                            <select id="p-cat" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Selling Price (৳) *</label>
+                            <input type="number" id="p-price" required placeholder="6500" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Regular Price (Discount)</label>
+                            <input type="number" id="p-oldprice" placeholder="7200" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                        <label class="block text-xs font-bold">Product Photos (Multiple Upload or URLs)</label>
+                        <input type="file" id="p-img-files" accept="image/*" multiple onchange="handleMultiPhotoFiles(event)" class="w-full text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                        <div class="flex gap-2">
+                            <input type="text" id="p-img-url" placeholder="Paste photo URL & click Add..." class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                            <button type="button" onclick="addPhotoUrl()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold">+ Add</button>
+                        </div>
+                        <p class="text-[11px] text-slate-500">First photo is main image. Click × to remove a photo.</p>
+                        <div id="p-multi-photo-preview" class="flex flex-wrap gap-2 pt-1"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Variants (comma separated)</label>
+                        <input type="text" id="p-variants" placeholder="Linear Switch, Tactile Switch" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Details / Specs (Key: Value per line)</label>
+                        <textarea id="p-specs" rows="3" placeholder="Layout: 75%&#10;Battery: 4000mAh" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Description *</label>
+                        <textarea id="p-desc" rows="2" required placeholder="Full product description..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" id="save-prod-btn" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Save Product</button>
+                        <button type="button" onclick="clearProductForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <h2 class="font-bold text-lg mb-4">All Products (Click Edit to change Price, Discount, Photo, Name, Category)</h2>
+                <div id="admin-prod-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <section id="tab-categories" class="adm-panel hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit">
+                <h2 class="font-bold text-lg mb-4">+ Add New Category</h2>
+                <form onsubmit="addCategory(event)" class="space-y-3 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Category Name *</label>
+                        <input type="text" id="cat-name" required placeholder="e.g. Desk Mats" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Slug (URL tag) *</label>
+                        <input type="text" id="cat-slug" required placeholder="e.g. deskmats" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold">Add Category</button>
+                </form>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <h2 class="font-bold text-lg mb-4">Existing Categories</h2>
+                <div id="admin-cat-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <section id="tab-settings" class="adm-panel hidden bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-3xl">
+            <h2 class="font-bold text-lg mb-4">Website Branding, Payment Numbers & Delivery</h2>
+            <form onsubmit="saveSiteSettings(event)" class="space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Website / Brand Name *</label>
+                        <input type="text" id="set-name" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Tag / Suffix</label>
+                        <input type="text" id="set-tag" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Hero Headline</label>
+                    <input type="text" id="set-hero-title" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Hero Subtitle / Description</label>
+                    <textarea id="set-hero-subtitle" rows="2" placeholder="Shop authentic gear & accessories..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Hero Banner Photo URL</label>
+                    <input type="url" id="set-hero-img" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">bKash Number</label>
+                        <input type="text" id="set-bkash" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Nagad Number</label>
+                        <input type="text" id="set-nagad" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Free Shipping Above (৳)</label>
+                        <input type="number" id="set-free-ship" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Save Website Settings</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="main-footer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        try {
+            if (typeof renderSharedUI === 'function') {
+                renderSharedUI();
+            }
+        } catch (e) {
+            console.error('Header render error:', e);
+        }
+
+        let activeAdminTab = 'orders';
+        let multiPhotos = [];
+
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const rawUrl = reader.result;
+                    const img = new Image();
+                    img.onerror = () => resolve({ name: file.name, dataUrl: rawUrl });
+                    img.onload = () => {
+                        try {
+                            const maxDim = 1400;
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxDim || h > maxDim) {
+                                if (w >= h) {
+                                    h = Math.round((h * maxDim) / w);
+                                    w = maxDim;
+                                } else {
+                                    w = Math.round((w * maxDim) / h);
+                                    h = maxDim;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            const outMime = (file.type === 'image/png' || file.type === 'image/webp') ? 'image/webp' : 'image/jpeg';
+                            const compressedUrl = canvas.toDataURL(outMime, 0.82);
+                            const baseName = (file.name || 'photo').replace(/\.[^/.]+$/, '');
+                            const ext = outMime === 'image/webp' ? '.webp' : '.jpg';
+                            resolve({ name: baseName + ext, dataUrl: compressedUrl });
+                        } catch (_) {
+                            resolve({ name: file.name, dataUrl: rawUrl });
+                        }
+                    };
+                    img.src = rawUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderMultiPhotoPreview() {
+            const wrap = document.getElementById('p-multi-photo-preview');
+            if (!wrap) return;
+            if (!multiPhotos.length) {
+                wrap.innerHTML = `<span class="text-[11px] text-slate-400">No photos selected yet.</span>`;
+                return;
+            }
+            wrap.innerHTML = multiPhotos.map((item, idx) => {
+                const src = item.type === 'file' ? item.dataUrl : item.url;
+                return `
+                    <div class="relative w-16 h-16 rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600 bg-white">
+                        <img src="${src}" class="w-full h-full object-cover">
+                        ${idx === 0 ? `<span class="absolute bottom-0 inset-x-0 bg-indigo-600/90 text-white text-[9px] text-center font-bold">Main</span>` : ''}
+                        <button type="button" onclick="removeMultiPhoto(${idx})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] leading-none flex items-center justify-center">×</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function removeMultiPhoto(idx) {
+            multiPhotos.splice(idx, 1);
+            renderMultiPhotoPreview();
+        }
+
+        function addPhotoUrl() {
+            const input = document.getElementById('p-img-url');
+            const val = (input && input.value ? input.value : '').trim();
+            if (!val) return;
+            multiPhotos.push({ type: 'url', url: val });
+            input.value = '';
+            renderMultiPhotoPreview();
+        }
+
+        async function handleMultiPhotoFiles(e) {
+            const files = Array.from(e.target.files || []);
+            for (const f of files) {
+                const encoded = await readFileAsBase64(f);
+                multiPhotos.push({ type: 'file', name: encoded.name, dataUrl: encoded.dataUrl });
+            }
+            e.target.value = '';
+            renderMultiPhotoPreview();
+        }
+
+        function switchTab(tabName) {
+            activeAdminTab = tabName;
+            const panels = document.querySelectorAll('.adm-panel');
+            panels.forEach(p => {
+                p.classList.add('hidden');
+                p.style.display = 'none';
+            });
+
+            const targetPanel = document.getElementById('tab-' + tabName);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+                targetPanel.style.display = '';
+            }
+
+            document.querySelectorAll('.adm-tab').forEach(b => {
+                const isActive = b.getAttribute('data-tab') === tabName;
+                b.className = isActive
+                    ? 'adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white cursor-pointer'
+                    : 'adm-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer';
+            });
+
+            if (tabName === 'orders' && typeof renderOrdersAdmin === 'function') renderOrdersAdmin();
+            if (tabName === 'messages' && typeof renderMessagesAdmin === 'function') renderMessagesAdmin();
+            if (tabName === 'products') {
+                if (typeof populateCategorySelect === 'function') populateCategorySelect();
+                if (typeof renderProductsAdmin === 'function') renderProductsAdmin();
+                renderMultiPhotoPreview();
+            }
+            if (tabName === 'categories' && typeof renderCategoriesAdmin === 'function') renderCategoriesAdmin();
+            if (tabName === 'settings' && typeof loadSettingsForm === 'function') loadSettingsForm();
+        }
+
+        window.addEventListener('error', (ev) => {
+            const mainEl = document.querySelector('main');
+            if (mainEl && !document.getElementById('js-err-banner')) {
+                const banner = document.createElement('div');
+                banner.id = 'js-err-banner';
+                banner.className = 'mb-4 p-3 rounded-xl bg-red-100 text-red-800 text-xs font-bold';
+                banner.textContent = 'JS Error: ' + ev.message + ' (Line ' + ev.lineno + ')';
+                mainEl.prepend(banner);
+            }
+        });
+
+        const tabsBar = document.getElementById('admin-tabs');
+        if (tabsBar) {
+            tabsBar.addEventListener('click', (e) => {
+                const btn = e.target.closest('.adm-tab');
+                if (btn) {
+                    const tab = btn.getAttribute('data-tab');
+                    if (tab) switchTab(tab);
+                }
+            });
+        }
+
+        function renderOrdersAdmin() {
+            const orders = typeof getOrders === 'function' ? getOrders() : [];
+            const el = document.getElementById('tab-orders');
+            if (!el) return;
+            if (!orders.length) {
+                el.innerHTML = `<div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No customer orders yet. Place a test order from Checkout to see it here.</div>`;
+                return;
+            }
+
+            el.innerHTML = orders.map(o => `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div>
+                            <span class="font-extrabold text-indigo-600 text-sm">${o.orderId}</span>
+                            <span class="text-xs text-slate-400 ml-2">${o.date}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">${o.paymentVerified || 'Pending'}</span>
+                            <select onchange="changeOrderStatus('${o.orderId}', this.value)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold border">
+                                <option ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                <option ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
+                                <option ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                            </select>
+                            <button type="button" onclick="verifyPayment('${o.orderId}')" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Verify Payment</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div>
+                            <p><strong>Customer:</strong> ${o.customer.name} (${o.customer.phone})</p>
+                            <p><strong>Address:</strong> ${o.customer.address} (${o.customer.zone})</p>
+                        </div>
+                        <div>
+                            <p><strong>Payment Method:</strong> ${o.payment.method}</p>
+                            <p><strong>Sender / TrxID:</strong> ${o.payment.sender} / <span class="font-mono font-bold">${o.payment.trxId}</span></p>
+                        </div>
+                    </div>
+                    <div class="text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+                        ${o.items.map(i => `<p>• ${i.qty}x ${i.name} [${i.variant}] — ৳${(i.price * i.qty).toLocaleString()}</p>`).join('')}
+                        <p class="font-extrabold text-sm mt-1 text-indigo-600">Order Total: ৳${Number(o.total).toLocaleString()}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeOrderStatus(id, status) {
+            updateOrderStatus(id, status, null);
+            showToast(`Order ${id} status updated to ${status}`);
+        }
+
+        function verifyPayment(id) {
+            updateOrderStatus(id, 'Confirmed', 'Payment Paid & Verified');
+            showToast(`Payment verified for ${id}`);
+            renderOrdersAdmin();
+        }
+
+        function renderMessagesAdmin() {
+            const msgs = typeof getMessages === 'function' ? getMessages() : [];
+            const el = document.getElementById('tab-messages');
+            if (!el) return;
+            el.innerHTML = msgs.map(m => `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="font-bold text-sm">${m.senderName}</span>
+                            <span class="text-xs text-slate-400 ml-2">${m.senderContact} • ${m.time}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-600 text-xs font-bold">${m.status}</span>
+                    </div>
+                    <p class="text-sm bg-slate-50 dark:bg-slate-800 p-3 rounded-xl">${m.message}</p>
+                    ${m.reply ? `<p class="text-xs text-emerald-600 font-semibold">Admin Reply: ${m.reply}</p>` : `
+                    <div class="flex gap-2 pt-1">
+                        <input id="rep-${m.id}" type="text" placeholder="Write reply..." class="flex-1 text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border">
+                        <button type="button" onclick="sendAdminReply('${m.id}')" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Reply</button>
+                    </div>`}
+                </div>
+            `).join('');
+        }
+
+        async function sendAdminReply(msgId) {
+            const input = document.getElementById(`rep-${msgId}`);
+            if (!input || !input.value.trim()) return;
+            await replyMessageBackend(msgId, input.value.trim());
+            showToast('Reply saved');
+            renderMessagesAdmin();
+        }
+
+        function populateCategorySelect() {
+            const cats = typeof getCategories === 'function' ? getCategories() : [];
+            const sel = document.getElementById('p-cat');
+            if (sel) sel.innerHTML = cats.map(c => `<option value="${c.slug}">${c.name}</option>`).join('');
+        }
+
+        function editProduct(id) {
+            const p = getProducts().find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('prod-form-title').textContent = '✏️ Edit Product';
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('p-name').value = p.name;
+            document.getElementById('p-brand').value = p.brand;
+            document.getElementById('p-cat').value = p.category;
+            document.getElementById('p-price').value = p.price;
+            document.getElementById('p-oldprice').value = p.oldPrice || '';
+
+            const existing = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+            multiPhotos = existing.map(url => ({ type: 'url', url }));
+            renderMultiPhotoPreview();
+
+            document.getElementById('p-variants').value = (p.variants || []).join(', ');
+            document.getElementById('p-specs').value = p.specs ? Object.entries(p.specs).map(([k, v]) => `${k}: ${v}`).join('\n') : '';
+            document.getElementById('p-desc').value = p.description || '';
+        }
+
+        function clearProductForm() {
+            document.getElementById('prod-form-title').textContent = '+ Add New Product';
+            document.getElementById('edit-prod-id').value = '';
+            const formEl = document.querySelector('#tab-products form');
+            if (formEl) formEl.reset();
+            multiPhotos = [];
+            renderMultiPhotoPreview();
+        }
+
+        async function saveProductForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('save-prod-btn');
+            const extraUrl = (document.getElementById('p-img-url').value || '').trim();
+            if (extraUrl) {
+                multiPhotos.push({ type: 'url', url: extraUrl });
+                document.getElementById('p-img-url').value = '';
+            }
+
+            if (!multiPhotos.length) {
+                showToast('Please select or add at least one photo');
+                return;
+            }
+
+            try {
+                if (btn) btn.disabled = true;
+
+                const filesOnly = multiPhotos
+                    .filter(item => item.type === 'file')
+                    .map(item => ({ name: item.name, dataUrl: item.dataUrl }));
+
+                let uploadedUrls = [];
+                if (filesOnly.length) {
+                    for (let i = 0; i < filesOnly.length; i++) {
+                        if (btn) btn.textContent = `Uploading ${i + 1}/${filesOnly.length}...`;
+                        const upRes = await fetch(`${API_BASE}/upload`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ files: [filesOnly[i]] })
+                        });
+                        if (!upRes.ok) throw new Error(`Photo ${i + 1} upload failed`);
+                        const upData = await upRes.json();
+                        if (Array.isArray(upData.urls) && upData.urls[0]) {
+                            uploadedUrls.push(upData.urls[0]);
+                        } else {
+                            throw new Error(`Photo ${i + 1} could not be saved`);
+                        }
+                    }
+                    if (btn) btn.textContent = 'Saving product...';
+                }
+
+                let upIdx = 0;
+                const finalImages = multiPhotos.map(item => {
+                    if (item.type === 'url') return item.url;
+                    const u = uploadedUrls[upIdx] || '';
+                    upIdx += 1;
+                    return u;
+                }).filter(Boolean);
+
+                if (!finalImages.length) {
+                    showToast('Could not save photos');
+                    return;
+                }
+
+                const editId = document.getElementById('edit-prod-id').value;
+
+                const specsObj = {};
+                document.getElementById('p-specs').value.split('\n').forEach(line => {
+                    const parts = line.split(':');
+                    if (parts.length >= 2) specsObj[parts[0].trim()] = parts.slice(1).join(':').trim();
+                });
+
+                const varsRaw = document.getElementById('p-variants').value;
+                const variants = varsRaw ? varsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Standard'];
+                const oldPriceVal = Number(document.getElementById('p-oldprice').value) || null;
+
+                const prodData = {
+                    id: editId || (document.getElementById('p-name').value.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now()),
+                    name: document.getElementById('p-name').value,
+                    brand: document.getElementById('p-brand').value,
+                    category: document.getElementById('p-cat').value,
+                    price: Number(document.getElementById('p-price').value),
+                    oldPrice: oldPriceVal,
+                    badge: oldPriceVal ? 'Discount' : 'Featured',
+                    stock: 15,
+                    image: finalImages[0],
+                    images: finalImages,
+                    variants,
+                    specs: specsObj,
+                    description: document.getElementById('p-desc').value
+                };
+
+                if (editId) {
+                    await updateProductBackend(editId, prodData);
+                    showToast('Product updated!');
+                } else {
+                    await createProductBackend(prodData);
+                    showToast('New product added!');
+                }
+
+                clearProductForm();
+                renderProductsAdmin();
+            } catch (err) {
+                console.error(err);
+                showToast('Error saving product');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Save Product';
+                }
+            }
+        }
+
+        async function deleteProduct(id) {
+            await deleteProductBackend(id);
+            showToast('Product deleted');
+            renderProductsAdmin();
+        }
+
+        function renderProductsAdmin() {
+            const list = typeof getProducts === 'function' ? getProducts() : [];
+            const el = document.getElementById('admin-prod-list');
+            if (!el) return;
+            el.innerHTML = list.map(p => {
+                const count = Array.isArray(p.images) && p.images.length ? p.images.length : (p.image ? 1 : 0);
+                return `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.image}" class="w-12 h-12 rounded-lg object-cover shrink-0">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm truncate">${p.name}</p>
+                            <p class="text-xs text-slate-500">${p.brand} • <span class="capitalize">${p.category}</span> • <strong class="text-indigo-600">৳${Number(p.price).toLocaleString()}</strong> ${p.oldPrice ? `<span class="line-through text-slate-400">৳${Number(p.oldPrice).toLocaleString()}</span>` : ''} • <span class="text-slate-400">${count} photo(s)</span></p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button type="button" onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Edit</button>
+                        <button type="button" onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold">Delete</button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        async function addCategory(e) {
+            e.preventDefault();
+            await addCategoryBackend({
+                name: document.getElementById('cat-name').value.trim(),
+                slug: document.getElementById('cat-slug').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')
+            });
+            e.target.reset();
+            showToast('Category added');
+            renderCategoriesAdmin();
+            renderSharedUI();
+        }
+
+        async function deleteCategory(slug) {
+            await deleteCategoryBackend(slug);
+            showToast('Category removed');
+            renderCategoriesAdmin();
+            renderSharedUI();
+        }
+
+        function renderCategoriesAdmin() {
+            const el = document.getElementById('admin-cat-list');
+            if (!el) return;
+            el.innerHTML = getCategories().map(c => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    <span><strong>${c.name}</strong> <span class="text-xs text-slate-400">(${c.slug})</span></span>
+                    <button type="button" onclick="deleteCategory('${c.slug}')" class="text-xs text-red-500 font-bold">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function loadSettingsForm() {
+            const s = getSettings();
+            document.getElementById('set-name').value = s.storeName;
+            document.getElementById('set-tag').value = s.storeTagline;
+            document.getElementById('set-hero-title').value = s.heroTitle || '';
+            const subEl = document.getElementById('set-hero-subtitle');
+            if (subEl) subEl.value = s.heroSubtitle || '';
+            document.getElementById('set-hero-img').value = s.heroImage;
+            document.getElementById('set-bkash').value = s.bkashNumber;
+            document.getElementById('set-nagad').value = s.nagadNumber;
+            document.getElementById('set-free-ship').value = s.freeShippingThreshold;
+        }
+
+        function saveSiteSettings(e) {
+            e.preventDefault();
+            saveSettings({
+                storeName: document.getElementById('set-name').value.trim(),
+                storeTagline: document.getElementById('set-tag').value.trim(),
+                heroTitle: document.getElementById('set-hero-title').value.trim(),
+                heroSubtitle: (document.getElementById('set-hero-subtitle') ? document.getElementById('set-hero-subtitle').value.trim() : ''),
+                heroImage: document.getElementById('set-hero-img').value.trim(),
+                bkashNumber: document.getElementById('set-bkash').value.trim(),
+                nagadNumber: document.getElementById('set-nagad').value.trim(),
+                freeShippingThreshold: Number(document.getElementById('set-free-ship').value) || 5000
+            });
+            showToast('Website name & settings saved!');
+            renderSharedUI();
+        }
+
+        async function resetAllDemoData() {
+            try {
+                const res = await fetch(`${API_BASE}/reset`, { method: 'POST' });
+                const fresh = await res.json();
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(fresh.settings));
+                localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(fresh.categories));
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(fresh.products));
+                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(fresh.orders));
+                localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(fresh.messages));
+            } catch (e) {
+                Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+            }
+            showToast('Reset complete');
+            setTimeout(() => location.reload(), 500);
+        }
+
+        function unlockAdminPanel(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            const expectedPin = typeof ADMIN_PIN !== 'undefined' ? String(ADMIN_PIN) : '1234';
+            const inputEl = document.getElementById('admin-pin-input');
+            const errEl = document.getElementById('admin-pin-err');
+            const val = inputEl ? String(inputEl.value || '').trim() : '';
+            if (val === expectedPin) {
+                try {
+                    if (typeof setAdminAuthenticated === 'function') setAdminAuthenticated(true);
+                } catch (_) {}
+                try {
+                    sessionStorage.setItem('admin_auth', '1');
+                } catch (_) {}
+                if (errEl) errEl.classList.add('hidden');
+                if (inputEl) inputEl.value = '';
+                showAdminWorkspace();
+            } else {
+                if (errEl) errEl.classList.remove('hidden');
+            }
+            return false;
+        }
+
+        async function showAdminWorkspace() {
+            const lockEl = document.getElementById('admin-lock-screen');
+            const mainEl = document.getElementById('admin-main-content');
+            if (lockEl) {
+                lockEl.classList.add('hidden');
+                lockEl.style.display = 'none';
+            }
+            if (mainEl) {
+                mainEl.classList.remove('hidden');
+                mainEl.style.display = '';
+            }
+            try {
+                if (typeof syncFromBackend === 'function') await syncFromBackend();
+            } catch (err) {
+                console.error('Backend sync error:', err);
+            }
+            try {
+                if (typeof renderSharedUI === 'function') renderSharedUI();
+            } catch (err) {
+                console.error('UI render error:', err);
+            }
+            switchTab(activeAdminTab || 'orders');
+        }
+
+        (function initAdminAuth() {
+            const pinForm = document.querySelector('#admin-lock-screen form');
+            if (pinForm) {
+                pinForm.addEventListener('submit', unlockAdminPanel);
+            }
+            let authed = false;
+            try {
+                if (typeof isAdminAuthenticated === 'function' && isAdminAuthenticated()) {
+                    authed = true;
+                }
+            } catch (_) {}
+            try {
+                if (sessionStorage.getItem('admin_auth') === '1') {
+                    authed = true;
+                }
+            } catch (_) {}
+            if (authed) {
+                showAdminWorkspace();
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account & Orders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <div id="main-header"></div>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full space-y-8">
+        <div id="banner" class="hidden p-4 rounded-2xl bg-emerald-600 text-white font-bold text-sm"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h1 id="u-title" class="text-xl font-extrabold">My Account</h1>
+                        <p class="text-xs text-slate-500">Default number & delivery address</p>
+                    </div>
+                    <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold">Logout</button>
+                </div>
+
+                <form onsubmit="saveCustomerProfile(event)" class="space-y-3 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Full Name *</label>
+                        <input type="text" id="prof-name" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Mobile Number *</label>
+                        <input type="tel" id="prof-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Default Delivery Zone</label>
+                        <select id="prof-zone" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <option value="dhaka">Inside Dhaka</option>
+                            <option value="outside">Outside Dhaka</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Default Delivery Address *</label>
+                        <textarea id="prof-address" rows="2" required placeholder="House, Road, Area, District" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Save Default Details</button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-2 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-extrabold">My Orders & Order History</h2>
+                    <a href="index.html" class="text-xs font-bold text-indigo-600 hover:underline">+ Shop More Products</a>
+                </div>
+                <div id="my-orders" class="space-y-4"></div>
+            </div>
+        </div>
+    </main>
+    <div id="main-footer"></div>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function loadProfileForm() {
+            const u = getCurrentUser();
+            if (u) {
+                document.getElementById('u-title').textContent = `Hi, ${u.name || 'Customer'}`;
+                document.getElementById('prof-name').value = u.name || '';
+                document.getElementById('prof-phone').value = u.phone || '';
+                document.getElementById('prof-zone').value = u.zone || 'dhaka';
+                document.getElementById('prof-address').value = u.address || '';
+            }
+        }
+
+        function saveCustomerProfile(e) {
+            e.preventDefault();
+            const profile = {
+                name: document.getElementById('prof-name').value.trim(),
+                phone: document.getElementById('prof-phone').value.trim(),
+                zone: document.getElementById('prof-zone').value,
+                address: document.getElementById('prof-address').value.trim()
+            };
+            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(profile));
+            document.getElementById('u-title').textContent = `Hi, ${profile.name}`;
+            showToast('Default number & address saved!');
+            renderSharedUI();
+        }
+
+        function renderOrdersList() {
+            const orders = getOrders();
+            document.getElementById('my-orders').innerHTML = orders.length ? orders.map(o => `
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                        <div>
+                            <span class="font-extrabold text-indigo-600 text-sm">${o.orderId}</span>
+                            <span class="text-xs text-slate-500 ml-2">Ordered on: <strong>${o.date}</strong></span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                            Status: ${o.status} • ${o.paymentVerified}
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        <p><strong>Payment:</strong> ${o.payment.method} ${o.payment.trxId && o.payment.trxId !== 'COD' ? `(TrxID: ${o.payment.trxId})` : ''}</p>
+                        <p><strong>Delivery To:</strong> ${o.customer.address} (${o.customer.zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka'})</p>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-sm space-y-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Items Ordered:</p>
+                        ${o.items.map(i => `<div class="flex justify-between"><span>• ${i.qty}x ${i.name} <span class="text-xs text-slate-500">(${i.variant})</span></span><span class="font-semibold">৳${(i.price * i.qty).toLocaleString()}</span></div>`).join('')}
+                    </div>
+                    <div class="flex justify-between items-center pt-1">
+                        <span class="text-xs text-slate-400">Current Stage: <strong>${o.status}</strong></span>
+                        <span class="font-extrabold text-base text-indigo-600">Total: ৳${Number(o.total).toLocaleString()}</span>
+                    </div>
+                </div>
+            `).join('') : '<div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500">No orders placed yet.</div>';
+        }
+
+        const newOrd = new URLSearchParams(window.location.search).get('newOrder');
+        if (newOrd) {
+            const b = document.getElementById('banner');
+            b.classList.remove('hidden');
+            b.textContent = `✅ Order ${newOrd} confirmed! You can see order items, date, and live status below.`;
+        }
+
+        renderSharedUI();
+        loadProfileForm();
+        renderOrdersList();
+
+        syncFromBackend().then(() => {
+            renderSharedUI();
+            renderOrdersList();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <div id="main-header"></div>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+        <h1 class="text-2xl sm:text-3xl font-extrabold mb-6">Checkout</h1>
+
+        <form onsubmit="submitOrder(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                    <h2 class="font-bold text-lg">1. Customer & Delivery Details</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Full Name *</label>
+                            <input type="text" id="cust-name" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Mobile Number *</label>
+                            <input type="tel" id="cust-phone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Delivery Zone *</label>
+                            <select id="delivery-zone" onchange="updateTotals()" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                <option value="dhaka" id="opt-dhaka">Inside Dhaka</option>
+                                <option value="outside" id="opt-outside">Outside Dhaka</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1">Full Address *</label>
+                            <input type="text" id="cust-address" required placeholder="House, Road, Area, District" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+                    <h2 class="font-bold text-lg">2. Payment Method</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <label class="cursor-pointer border border-slate-200 dark:border-slate-700 p-3.5 rounded-xl flex items-center gap-2">
+                            <input type="radio" name="payment" value="COD" checked onchange="togglePayment('COD')">
+                            <span class="font-bold text-sm">Cash on Delivery</span>
+                        </label>
+                        <label class="cursor-pointer border border-slate-200 dark:border-slate-700 p-3.5 rounded-xl flex items-center gap-2">
+                            <input type="radio" name="payment" value="bKash" onchange="togglePayment('bKash')">
+                            <span class="font-bold text-sm text-pink-600">bKash</span>
+                        </label>
+                        <label class="cursor-pointer border border-slate-200 dark:border-slate-700 p-3.5 rounded-xl flex items-center gap-2">
+                            <input type="radio" name="payment" value="Nagad" onchange="togglePayment('Nagad')">
+                            <span class="font-bold text-sm text-orange-600">Nagad</span>
+                        </label>
+                    </div>
+
+                    <div id="mb-box" class="hidden p-4 rounded-xl bg-pink-50 dark:bg-pink-950/30 border border-pink-200 dark:border-pink-900 space-y-3">
+                        <p id="mb-text" class="text-xs sm:text-sm font-medium"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="sender-num" placeholder="Sender Number (01XXXXXXXXX)" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm">
+                            <input type="text" id="trx-id" placeholder="Transaction ID (TrxID)" class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm uppercase">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit space-y-4">
+                <h3 class="font-bold text-lg">Order Summary</h3>
+                <div id="co-items" class="space-y-2 text-xs sm:text-sm border-b border-slate-200 dark:border-slate-800 pb-3"></div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between"><span>Subtotal</span><span id="co-sub" class="font-bold">৳0</span></div>
+                    <div class="flex justify-between"><span>Delivery</span><span id="co-ship" class="font-bold">৳0</span></div>
+                    <div class="flex justify-between text-base font-extrabold pt-2 border-t border-slate-200 dark:border-slate-800"><span>Grand Total</span><span id="co-tot" class="text-indigo-600">৳0</span></div>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Place Order</button>
+            </div>
+        </form>
+    </main>
+
+    <div id="main-footer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let settings = getSettings();
+        const cart = getCart();
+        if (cart.length === 0) window.location.href = 'cart.html';
+
+        const user = getCurrentUser();
+        if (user) {
+            document.getElementById('cust-name').value = user.name || '';
+            document.getElementById('cust-phone').value = user.phone || '';
+            if (user.zone) document.getElementById('delivery-zone').value = user.zone;
+            if (user.address) document.getElementById('cust-address').value = user.address;
+        }
+
+        function applyCheckoutSettings() {
+            settings = getSettings();
+            document.getElementById('opt-dhaka').textContent = `Inside Dhaka (৳${settings.dhakaShipping})`;
+            document.getElementById('opt-outside').textContent = `Outside Dhaka (৳${settings.outsideShipping})`;
+            const activePay = document.querySelector('input[name="payment"]:checked')?.value || 'COD';
+            if (activePay === 'bKash' || activePay === 'Nagad') {
+                togglePayment(activePay);
+            }
+            updateTotals();
+        }
+
+        function togglePayment(method) {
+            const box = document.getElementById('mb-box');
+            const sender = document.getElementById('sender-num');
+            const trx = document.getElementById('trx-id');
+            if (method === 'bKash' || method === 'Nagad') {
+                box.classList.remove('hidden');
+                sender.required = true;
+                trx.required = true;
+                const num = method === 'bKash' ? settings.bkashNumber : settings.nagadNumber;
+                document.getElementById('mb-text').innerHTML = `Send total to <strong>${method}: ${num}</strong> and enter Sender Number & TrxID below.`;
+            } else {
+                box.classList.add('hidden');
+                sender.required = false;
+                trx.required = false;
+            }
+        }
+
+        function updateTotals() {
+            const sub = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const zone = document.getElementById('delivery-zone').value;
+            let ship = zone === 'dhaka' ? Number(settings.dhakaShipping) : Number(settings.outsideShipping);
+            if (sub >= Number(settings.freeShippingThreshold)) ship = 0;
+            const tot = sub + ship;
+            document.getElementById('co-sub').textContent = `৳${sub.toLocaleString()}`;
+            document.getElementById('co-ship').textContent = ship === 0 ? 'FREE' : `৳${ship}`;
+            document.getElementById('co-tot').textContent = `৳${tot.toLocaleString()}`;
+            return { sub, ship, tot };
+        }
+
+        document.getElementById('co-items').innerHTML = cart.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name} (${i.variant})</span><span class="font-bold">৳${(i.price * i.qty).toLocaleString()}</span></div>`).join('');
+        renderSharedUI();
+        applyCheckoutSettings();
+
+        syncFromBackend().then(() => {
+            renderSharedUI();
+            applyCheckoutSettings();
+        });
+
+        async function submitOrder(e) {
+            e.preventDefault();
+            const totals = updateTotals();
+            const payMethod = document.querySelector('input[name="payment"]:checked').value;
+            const order = {
+                orderId: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+                date: new Date().toLocaleString(),
+                customer: {
+                    name: document.getElementById('cust-name').value,
+                    phone: document.getElementById('cust-phone').value,
+                    address: document.getElementById('cust-address').value,
+                    zone: document.getElementById('delivery-zone').value
+                },
+                payment: {
+                    method: payMethod,
+                    sender: document.getElementById('sender-num').value || 'COD',
+                    trxId: document.getElementById('trx-id').value || 'COD'
+                },
+                paymentVerified: payMethod === 'COD' ? 'Cash on Delivery' : 'Pending Verification',
+                items: cart,
+                total: totals.tot,
+                status: 'Pending'
+            };
+            await createOrderBackend(order);
+            localStorage.removeItem(STORAGE_KEYS.CART);
+            showToast(`Order ${order.orderId} Placed!`);
+            setTimeout(() => window.location.href = `account.html?newOrder=${order.orderId}`, 700);
+        }
+    </script>
+</body>
+</html>
