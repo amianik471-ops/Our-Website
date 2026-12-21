@@ -11,6 +11,7 @@ const UPLOAD_DIR = path.join(__dirname, '../frontend/assets/uploads');
 app.use(cors());
 app.use(express.json({ limit: '200mb' }));
 app.use(express.static(path.join(__dirname, '../frontend')));
+app.get('*', (req, res) => { res.sendFile(path.join(__dirname, '../frontend/index.html')); });
 
 const DEFAULT_DB = {
     "settings": {
